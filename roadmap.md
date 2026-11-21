@@ -15,7 +15,8 @@
 - [x] Leave backend: types, yearly balances, requests, approvals, cancellation — server functions + tables + wording
 - [ ] Leave page: types, balances, my requests, approvals — not built, not in the menu
 - [ ] Lateness: check-ins compared with the member's shift start and grace — nothing computes it yet
-- [ ] Live checks for shifts and leave
+- [x] Shifts live check: created "Morning", assigned it to the owner, my-shift card showed it
+- [ ] Leave live checks (needs the leave page first)
 
 ## Phase 5 — Payroll, reports, dashboards, notifications
 - [ ] Salaries, payroll settings, bonuses/deductions
@@ -31,8 +32,8 @@
 - [ ] Pages + tests + live checks
 
 ## Live checks
-- [ ] Clearly named test company "QA Test" (user approved keeping it) — the database is empty after the remix, so no company exists yet
-- [ ] Real attendance, shifts and leave checks once that company exists
+- [x] Clearly named test company "QA Test" created through the app's own setup flow (user approved keeping it)
+- [ ] Real attendance and leave checks in that company
 
 ## Final
 - [ ] All tests, production build, regression check of Phases 1–3
