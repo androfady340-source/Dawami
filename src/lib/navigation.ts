@@ -6,6 +6,7 @@ import {
   LayoutDashboard,
   UserRound,
   Users,
+  Umbrella,
   type LucideIcon,
 } from "lucide-react";
 
@@ -18,7 +19,7 @@ import { hasAnyPermission, hasAnyRole, type CompanyRole, type Permission } from 
  * or permissions see it. Pages re-check access, and the database enforces it.
  */
 export interface NavItem {
-  to: "/dashboard" | "/attendance" | "/shifts" | "/employees" | "/job-titles" | "/company" | "/profile";
+  to: "/dashboard" | "/attendance" | "/shifts" | "/leave" | "/employees" | "/job-titles" | "/company" | "/profile";
   label: keyof Messages["nav"];
   icon: LucideIcon;
   roles?: readonly CompanyRole[];
@@ -54,6 +55,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { to: "/attendance", label: "attendance", icon: MapPinCheck },
       // Everyone sees their own shift and requests their own leave.
       { to: "/shifts", label: "shifts", icon: Clock },
+      { to: "/leave", label: "leave", icon: Umbrella },
     ],
   },
   {

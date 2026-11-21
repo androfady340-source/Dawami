@@ -13,7 +13,7 @@
 ## Phase 4 — Shifts & leave
 - [x] Shifts: times, work days, grace, employee assignments — page + server functions + tables
 - [x] Leave backend: types, yearly balances, requests, approvals, cancellation — server functions + tables + wording
-- [ ] Leave page: types, balances, my requests, approvals — not built, not in the menu
+- [x] Leave page: types, balances, my requests, approvals — built with Arabic/English navigation
 - [ ] Lateness: check-ins compared with the member's shift start and grace — nothing computes it yet
 - [x] Shifts live check: created "Morning", assigned it to the owner, my-shift card showed it
 - [ ] Leave live checks (needs the leave page first)

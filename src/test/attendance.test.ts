@@ -87,6 +87,13 @@ describe("navigation", () => {
     const item = NAV_GROUPS.flatMap((g) => g.items).find((i) => i.to === "/attendance")!;
     expect(isNavItemVisible(item, { role: "employee", permissions: [] })).toBe(true);
   });
+
+  it("shows Leave to every active member, even without permissions", () => {
+    const item = NAV_GROUPS.flatMap((g) => g.items).find((i) => i.to === "/leave");
+    expect(item?.to).toBe("/leave");
+    if (!item) return;
+    expect(isNavItemVisible(item, { role: "employee", permissions: [] })).toBe(true);
+  });
 });
 
 describe("daily attendance labels and clock", () => {

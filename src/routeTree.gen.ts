@@ -22,6 +22,7 @@ import { Route as AuthenticatedAppDashboardRouteImport } from './routes/_authent
 import { Route as AuthenticatedAppEmployeesRouteImport } from './routes/_authenticated/_app/employees'
 import { Route as AuthenticatedAppJobTitlesRouteImport } from './routes/_authenticated/_app/job-titles'
 import { Route as AuthenticatedAppJoinRouteImport } from './routes/_authenticated/_app/join'
+import { Route as AuthenticatedAppLeaveRouteImport } from './routes/_authenticated/_app/leave'
 import { Route as AuthenticatedAppProfileRouteImport } from './routes/_authenticated/_app/profile'
 import { Route as AuthenticatedAppShiftsRouteImport } from './routes/_authenticated/_app/shifts'
 import { Route as AuthenticatedAppEmployeesMemberIdRouteImport } from './routes/_authenticated/_app/employees_.$memberId'
@@ -93,6 +94,11 @@ const AuthenticatedAppJoinRoute = AuthenticatedAppJoinRouteImport.update({
   path: '/join',
   getParentRoute: () => AuthenticatedAppRouteRoute,
 } as any)
+const AuthenticatedAppLeaveRoute = AuthenticatedAppLeaveRouteImport.update({
+  id: '/leave',
+  path: '/leave',
+  getParentRoute: () => AuthenticatedAppRouteRoute,
+} as any)
 const AuthenticatedAppProfileRoute = AuthenticatedAppProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
@@ -122,6 +128,7 @@ export interface FileRoutesByFullPath {
   '/employees': typeof AuthenticatedAppEmployeesRoute
   '/job-titles': typeof AuthenticatedAppJobTitlesRoute
   '/join': typeof AuthenticatedAppJoinRoute
+  '/leave': typeof AuthenticatedAppLeaveRoute
   '/profile': typeof AuthenticatedAppProfileRoute
   '/shifts': typeof AuthenticatedAppShiftsRoute
   '/employees/$memberId': typeof AuthenticatedAppEmployeesMemberIdRoute
@@ -138,6 +145,7 @@ export interface FileRoutesByTo {
   '/employees': typeof AuthenticatedAppEmployeesRoute
   '/job-titles': typeof AuthenticatedAppJobTitlesRoute
   '/join': typeof AuthenticatedAppJoinRoute
+  '/leave': typeof AuthenticatedAppLeaveRoute
   '/profile': typeof AuthenticatedAppProfileRoute
   '/shifts': typeof AuthenticatedAppShiftsRoute
   '/employees/$memberId': typeof AuthenticatedAppEmployeesMemberIdRoute
@@ -157,6 +165,7 @@ export interface FileRoutesById {
   '/_authenticated/_app/employees': typeof AuthenticatedAppEmployeesRoute
   '/_authenticated/_app/job-titles': typeof AuthenticatedAppJobTitlesRoute
   '/_authenticated/_app/join': typeof AuthenticatedAppJoinRoute
+  '/_authenticated/_app/leave': typeof AuthenticatedAppLeaveRoute
   '/_authenticated/_app/profile': typeof AuthenticatedAppProfileRoute
   '/_authenticated/_app/shifts': typeof AuthenticatedAppShiftsRoute
   '/_authenticated/_app/employees_/$memberId': typeof AuthenticatedAppEmployeesMemberIdRoute
@@ -175,6 +184,7 @@ export interface FileRouteTypes {
     | '/employees'
     | '/job-titles'
     | '/join'
+    | '/leave'
     | '/profile'
     | '/shifts'
     | '/employees/$memberId'
@@ -191,6 +201,7 @@ export interface FileRouteTypes {
     | '/employees'
     | '/job-titles'
     | '/join'
+    | '/leave'
     | '/profile'
     | '/shifts'
     | '/employees/$memberId'
@@ -209,6 +220,7 @@ export interface FileRouteTypes {
     | '/_authenticated/_app/employees'
     | '/_authenticated/_app/job-titles'
     | '/_authenticated/_app/join'
+    | '/_authenticated/_app/leave'
     | '/_authenticated/_app/profile'
     | '/_authenticated/_app/shifts'
     | '/_authenticated/_app/employees_/$memberId'
@@ -314,6 +326,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppJoinRouteImport
       parentRoute: typeof AuthenticatedAppRouteRoute
     }
+    '/_authenticated/_app/leave': {
+      id: '/_authenticated/_app/leave'
+      path: '/leave'
+      fullPath: '/leave'
+      preLoaderRoute: typeof AuthenticatedAppLeaveRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
     '/_authenticated/_app/profile': {
       id: '/_authenticated/_app/profile'
       path: '/profile'
@@ -345,6 +364,7 @@ interface AuthenticatedAppRouteRouteChildren {
   AuthenticatedAppEmployeesRoute: typeof AuthenticatedAppEmployeesRoute
   AuthenticatedAppJobTitlesRoute: typeof AuthenticatedAppJobTitlesRoute
   AuthenticatedAppJoinRoute: typeof AuthenticatedAppJoinRoute
+  AuthenticatedAppLeaveRoute: typeof AuthenticatedAppLeaveRoute
   AuthenticatedAppProfileRoute: typeof AuthenticatedAppProfileRoute
   AuthenticatedAppShiftsRoute: typeof AuthenticatedAppShiftsRoute
   AuthenticatedAppEmployeesMemberIdRoute: typeof AuthenticatedAppEmployeesMemberIdRoute
@@ -357,6 +377,7 @@ const AuthenticatedAppRouteRouteChildren: AuthenticatedAppRouteRouteChildren = {
   AuthenticatedAppEmployeesRoute: AuthenticatedAppEmployeesRoute,
   AuthenticatedAppJobTitlesRoute: AuthenticatedAppJobTitlesRoute,
   AuthenticatedAppJoinRoute: AuthenticatedAppJoinRoute,
+  AuthenticatedAppLeaveRoute: AuthenticatedAppLeaveRoute,
   AuthenticatedAppProfileRoute: AuthenticatedAppProfileRoute,
   AuthenticatedAppShiftsRoute: AuthenticatedAppShiftsRoute,
   AuthenticatedAppEmployeesMemberIdRoute:
