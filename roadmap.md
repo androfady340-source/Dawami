@@ -11,24 +11,28 @@
 - [x] Re-check display fixes on screen (clock, mobile tabs/locations, Arabic message, no-check-out duration)
 
 ## Phase 4 — Shifts & leave
-- [ ] Shifts (times, work days, grace), employee shift assignments
-- [ ] Leave types, yearly balances, leave requests, approvals, cancellation
-- [ ] Pages + permissions + tests + live checks
+- [x] Shifts: times, work days, grace, employee assignments — page + server functions + tables
+- [x] Leave backend: types, yearly balances, requests, approvals, cancellation — server functions + tables + wording
+- [ ] Leave page: types, balances, my requests, approvals — not built, not in the menu
+- [ ] Lateness: check-ins compared with the member's shift start and grace — nothing computes it yet
+- [ ] Live checks for shifts and leave
 
 ## Phase 5 — Payroll, reports, dashboards, notifications
 - [ ] Salaries, payroll settings, bonuses/deductions
 - [ ] Payroll runs computed from attendance, absences, leave, lateness, overtime; payslips
-- [ ] Monthly attendance report, dashboard figures, in-app notifications
+- [ ] Monthly attendance report, dashboard figures, in-app notifications (table exists, no screen)
 - [ ] Pages + tests + live checks
 
 ## Phase 6 — Subscriptions & platform owner
 - [ ] Plans, company subscriptions (trial on creation), payment instructions
 - [ ] Manual payment submission + verification, expiry handling, employee limits
 - [ ] Platform owner panel (companies, subscriptions, payments, plans, instructions)
+- [ ] Tables exist (plans, subscriptions, payments, platform settings); no screen yet
 - [ ] Pages + tests + live checks
 
 ## Live checks
-- [ ] Clearly named test company "QA Test" (user approved keeping it) for real attendance, shifts and leave checks
+- [ ] Clearly named test company "QA Test" (user approved keeping it) — the database is empty after the remix, so no company exists yet
+- [ ] Real attendance, shifts and leave checks once that company exists
 
 ## Final
 - [ ] All tests, production build, regression check of Phases 1–3
