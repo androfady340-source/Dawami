@@ -1,0 +1,298 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * DAWAMI design system
+ * Deep teal-green ink, warm ivory surfaces and a saffron-gold accent,
+ * inspired by Arabic architecture at dusk. All colors are oklch tokens.
+ */
+
+@theme inline {
+  --font-sans: "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Readex Pro", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-glow: var(--primary-glow);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-success: var(--success);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-hero: var(--hero);
+  --color-hero-foreground: var(--hero-foreground);
+
+  /* Google sign-in button (fixed brand colors required by Google's guidelines) */
+  --color-google: var(--google-bg);
+  --color-google-foreground: var(--google-fg);
+  --color-google-border: var(--google-border);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  --background: oklch(0.985 0.006 95);
+  --foreground: oklch(0.23 0.03 195);
+  --card: oklch(0.995 0.003 95);
+  --card-foreground: oklch(0.23 0.03 195);
+  --popover: oklch(0.995 0.003 95);
+  --popover-foreground: oklch(0.23 0.03 195);
+
+  --primary: oklch(0.42 0.075 178);
+  --primary-foreground: oklch(0.985 0.01 95);
+  --primary-glow: oklch(0.6 0.095 172);
+
+  --secondary: oklch(0.955 0.012 95);
+  --secondary-foreground: oklch(0.28 0.04 190);
+  --muted: oklch(0.958 0.01 95);
+  --muted-foreground: oklch(0.5 0.025 195);
+  --accent: oklch(0.94 0.035 88);
+  --accent-foreground: oklch(0.36 0.07 70);
+
+  --gold: oklch(0.79 0.13 80);
+  --gold-foreground: oklch(0.22 0.04 70);
+  --success: oklch(0.6 0.12 155);
+
+  --destructive: oklch(0.58 0.2 27);
+  --destructive-foreground: oklch(0.985 0.01 95);
+  --border: oklch(0.905 0.014 95);
+  --input: oklch(0.89 0.016 95);
+  --ring: oklch(0.6 0.095 172);
+
+  --chart-1: oklch(0.42 0.075 178);
+  --chart-2: oklch(0.79 0.13 80);
+  --chart-3: oklch(0.6 0.095 172);
+  --chart-4: oklch(0.55 0.12 40);
+  --chart-5: oklch(0.35 0.04 220);
+
+  --sidebar: oklch(0.255 0.035 192);
+  --sidebar-foreground: oklch(0.9 0.018 95);
+  --sidebar-primary: oklch(0.79 0.13 80);
+  --sidebar-primary-foreground: oklch(0.22 0.04 70);
+  --sidebar-accent: oklch(0.32 0.042 190);
+  --sidebar-accent-foreground: oklch(0.97 0.012 95);
+  --sidebar-border: oklch(0.34 0.035 190);
+  --sidebar-ring: oklch(0.79 0.13 80);
+
+  --hero: oklch(0.22 0.035 195);
+  --hero-foreground: oklch(0.97 0.012 95);
+
+  --google-bg: #ffffff;
+  --google-fg: #1f1f1f;
+  --google-border: #747775;
+
+  --gradient-brand: linear-gradient(135deg, var(--primary), var(--primary-glow));
+  --gradient-gold: linear-gradient(135deg, oklch(0.84 0.12 88), oklch(0.72 0.14 68));
+  --gradient-hero:
+    radial-gradient(
+      120% 80% at 85% 0%,
+      color-mix(in oklab, var(--gold) 22%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(
+      90% 70% at 0% 100%,
+      color-mix(in oklab, var(--primary-glow) 30%, transparent),
+      transparent 65%
+    ),
+    var(--hero);
+  --gradient-surface: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--accent) 45%, var(--background)),
+    var(--background) 320px
+  );
+  --shadow-elegant: 0 18px 40px -18px color-mix(in oklab, var(--primary) 35%, transparent);
+  --shadow-card:
+    0 1px 2px color-mix(in oklab, var(--foreground) 6%, transparent),
+    0 8px 24px -12px color-mix(in oklab, var(--foreground) 14%, transparent);
+  --shadow-gold: 0 10px 30px -10px color-mix(in oklab, var(--gold) 60%, transparent);
+}
+
+.dark {
+  --background: oklch(0.165 0.02 200);
+  --foreground: oklch(0.95 0.012 95);
+  --card: oklch(0.205 0.024 198);
+  --card-foreground: oklch(0.95 0.012 95);
+  --popover: oklch(0.205 0.024 198);
+  --popover-foreground: oklch(0.95 0.012 95);
+
+  --primary: oklch(0.74 0.1 170);
+  --primary-foreground: oklch(0.17 0.025 200);
+  --primary-glow: oklch(0.82 0.1 165);
+
+  --secondary: oklch(0.255 0.024 198);
+  --secondary-foreground: oklch(0.92 0.014 95);
+  --muted: oklch(0.245 0.022 198);
+  --muted-foreground: oklch(0.7 0.022 190);
+  --accent: oklch(0.3 0.045 80);
+  --accent-foreground: oklch(0.88 0.1 85);
+
+  --gold: oklch(0.8 0.13 82);
+  --gold-foreground: oklch(0.2 0.04 70);
+  --success: oklch(0.7 0.13 155);
+
+  --destructive: oklch(0.68 0.19 24);
+  --destructive-foreground: oklch(0.98 0.01 95);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.74 0.1 170);
+
+  --chart-1: oklch(0.74 0.1 170);
+  --chart-2: oklch(0.8 0.13 82);
+  --chart-3: oklch(0.6 0.09 200);
+  --chart-4: oklch(0.65 0.14 40);
+  --chart-5: oklch(0.85 0.05 95);
+
+  --sidebar: oklch(0.135 0.018 200);
+  --sidebar-foreground: oklch(0.9 0.015 95);
+  --sidebar-primary: oklch(0.8 0.13 82);
+  --sidebar-primary-foreground: oklch(0.2 0.04 70);
+  --sidebar-accent: oklch(0.22 0.025 198);
+  --sidebar-accent-foreground: oklch(0.97 0.012 95);
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar-ring: oklch(0.8 0.13 82);
+
+  --hero: oklch(0.13 0.02 200);
+  --hero-foreground: oklch(0.97 0.012 95);
+
+  --google-bg: #131314;
+  --google-fg: #e3e3e3;
+  --google-border: #8e918f;
+
+  --shadow-elegant: 0 18px 40px -18px oklch(0 0 0 / 60%);
+  --shadow-card: 0 1px 2px oklch(0 0 0 / 30%), 0 10px 28px -14px oklch(0 0 0 / 55%);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  [dir="rtl"] h1,
+  [dir="rtl"] h2,
+  [dir="rtl"] h3,
+  [dir="rtl"] h4 {
+    letter-spacing: 0;
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+}
+
+@utility bg-gradient-brand {
+  background-image: var(--gradient-brand);
+}
+
+@utility bg-gradient-gold {
+  background-image: var(--gradient-gold);
+}
+
+@utility bg-gradient-hero {
+  background: var(--gradient-hero);
+}
+
+@utility bg-gradient-surface {
+  background-image: var(--gradient-surface);
+}
+
+@utility shadow-elegant {
+  box-shadow: var(--shadow-elegant);
+}
+
+@utility shadow-card {
+  box-shadow: var(--shadow-card);
+}
+
+@utility shadow-gold {
+  box-shadow: var(--shadow-gold);
+}
+
+/* Subtle geometric lattice used behind brand surfaces */
+@utility pattern-lattice {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    color-mix(in oklab, currentColor 14%, transparent) 1px,
+    transparent 0
+  );
+  background-size: 22px 22px;
+}
+
+@utility animate-rise {
+  animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
