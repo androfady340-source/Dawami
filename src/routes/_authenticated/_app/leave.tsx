@@ -19,6 +19,7 @@ import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { useCompanyAccess, type CompanyAccess } from "@/hooks/use-company-access";
+import { formatDate } from "@/lib/format";
 import { workforceError, type WorkforceMessages } from "@/lib/i18n/workforce";
 import {
   cancelLeave,
@@ -265,10 +266,6 @@ function LeaveContent({ access }: { access: CompanyAccess }) {
   );
 }
 
-function formatDate(value: string, language: "ar" | "en") {
-  return new Intl.DateTimeFormat(language, { dateStyle: "medium", timeZone: "UTC" }).format(new Date(`${value}T12:00:00Z`));
-}
-
 function BalanceCard({ balance, w, lang, canEdit, onEdit }: {
   balance: LeaveBalance; w: WorkforceMessages; lang: "ar" | "en"; canEdit: boolean; onEdit: () => void;
 }) {
@@ -313,7 +310,7 @@ function RequestCard({ request, w, lang, showEmployee, canReview, canCancel, bus
           <div className="min-w-0 space-y-1">
             {showEmployee && <p className="truncate text-sm text-muted-foreground">{request.fullName ?? "—"}</p>}
             <p className="break-words font-medium">{request.leaveTypeName} <span className="text-sm font-normal text-muted-foreground">· {request.isPaid ? w.leave.paid : w.leave.unpaid}</span></p>
-            <p className="text-sm tabular-nums" dir="ltr">{formatDate(request.startDate, lang)} – {formatDate(request.endDate, lang)}</p>
+            <p className="text-sm tabular-nums" dir="auto">{formatDate(request.startDate, lang)} – {formatDate(request.endDate, lang)}</p>
           </div>
           <div className="flex items-center gap-2">
             <span className="whitespace-nowrap text-sm font-medium">{request.days} {w.leave.days}</span>
