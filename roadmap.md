@@ -16,7 +16,7 @@
 - [x] Leave page: types, balances, my requests, approvals — built with Arabic/English navigation
 - [ ] Lateness: check-ins compared with the member's shift start and grace — nothing computes it yet
 - [x] Shifts live check: created "Morning", assigned it to the owner, my-shift card showed it
-- [ ] Leave live checks (needs the leave page first)
+- [x] Leave live check: create type, submit/approve request, confirm balance recalculation in a temporary test workspace
 
 ## Phase 5 — Payroll, reports, dashboards, notifications
 - [ ] Salaries, payroll settings, bonuses/deductions
@@ -33,7 +33,8 @@
 
 ## Live checks
 - [x] Clearly named test company "QA Test" created through the app's own setup flow (user approved keeping it)
-- [ ] Real attendance and leave checks in that company
+- [ ] Real attendance check in the retained QA Test company
+- [x] Leave type, request, approval and balance verified end-to-end in a temporary test workspace
 
 ## Final
 - [ ] All tests, production build, regression check of Phases 1–3
