@@ -33,4 +33,5 @@ use the editor.
 
 - Sign-in is Cloud Auth email/password only; never add Lovable sign-in or the `@lovable.dev/cloud-auth-js` broker. Why: DAWAMI must own its login flow. A social provider may return only with the owner's own credentials configured.
 - Tenant data is isolated by RLS on `company_id` membership plus owner checks in server functions; new company-owned tables must follow both. Why: isolation must hold even if a server check is missed.
+- Workforce screens use separate protected TanStack routes under `src/routes/_authenticated/_app` and shared workforce server functions/query options. Why: this preserves the existing company context and server-enforced permissions.
 - The auth lifecycle triggers `on_auth_user_created` and `on_auth_user_email_confirmed` on `auth.users` must stay installed (they call `public.handle_new_user` and `public.handle_user_email_confirmed`). Why: they create the profile row and apply a pending invitation code when an address is confirmed; without them new accounts get no profile and invitation codes silently do nothing.
