@@ -29,8 +29,8 @@
 - [ ] Manual payment submission + verification, expiry handling, employee limits
 - [ ] Platform owner panel (companies, subscriptions, payments, plans, instructions)
 - [ ] Tables exist (plans, subscriptions, payments, platform settings); no screen yet
-- [ ] Add the subscription packages and prices supplied by the owner
-- [ ] Display 01208744830 as the public InstaPay address in subscription payment instructions
+- [ ] Owner dashboard: let the owner add and manage subscription packages and prices manually
+- [ ] Owner dashboard: save and display the public InstaPay transfer address (initial value: 01208744830)
 - [x] Remove company and user data before setting up the owner: no auth accounts existed; deleted both remaining test companies and their linked records
 - [ ] Register and grant platform-owner access to androfady340@gmail.com after that account signs up
 - [ ] Pages + tests + live checks
