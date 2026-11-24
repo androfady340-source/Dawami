@@ -29,13 +29,14 @@
 - [ ] Manual payment submission + verification, expiry handling, employee limits
 - [ ] Platform owner panel (companies, subscriptions, payments, plans, instructions)
 - [ ] Tables exist (plans, subscriptions, payments, platform settings); no screen yet
-- [ ] Configure the public InstaPay transfer address for subscription payments
-- [ ] Remove all existing user/company data before setting up the site owner
+- [ ] Add the subscription packages and prices supplied by the owner
+- [ ] Display 01208744830 as the public InstaPay address in subscription payment instructions
+- [x] Remove company and user data before setting up the owner: no auth accounts existed; deleted both remaining test companies and their linked records
+- [ ] Register and grant platform-owner access to androfady340@gmail.com after that account signs up
 - [ ] Pages + tests + live checks
 
 ## Live checks
-- [x] Clearly named test company "QA Test" created through the app's own setup flow (user approved keeping it)
-- [ ] Real attendance check in the retained QA Test company
+- [x] Test company "QA Test" was created and live-checked, then removed during the requested full reset
 - [x] Leave type, request, approval and balance verified end-to-end in a temporary test workspace
 
 ## Final
