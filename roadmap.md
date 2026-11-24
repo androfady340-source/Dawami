@@ -29,6 +29,8 @@
 - [ ] Manual payment submission + verification, expiry handling, employee limits
 - [ ] Platform owner panel (companies, subscriptions, payments, plans, instructions)
 - [ ] Tables exist (plans, subscriptions, payments, platform settings); no screen yet
+- [ ] Configure the public InstaPay transfer address for subscription payments
+- [ ] Remove all existing user/company data before setting up the site owner
 - [ ] Pages + tests + live checks
 
 ## Live checks
