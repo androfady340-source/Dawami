@@ -807,6 +807,7 @@ export type Database = {
       platform_settings: {
         Row: {
           id: number
+          instapay_address: string
           payment_instructions_ar: string
           payment_instructions_en: string
           trial_days: number
@@ -816,6 +817,7 @@ export type Database = {
         }
         Insert: {
           id?: number
+          instapay_address?: string
           payment_instructions_ar?: string
           payment_instructions_en?: string
           trial_days?: number
@@ -825,6 +827,7 @@ export type Database = {
         }
         Update: {
           id?: number
+          instapay_address?: string
           payment_instructions_ar?: string
           payment_instructions_en?: string
           trial_days?: number
@@ -1481,6 +1484,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      set_instapay_address: { Args: { _address: string }; Returns: undefined }
       set_invite_code_active: {
         Args: { _active: boolean; _company_id: string }
         Returns: undefined

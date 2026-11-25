@@ -1,5 +1,20 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795575459654,
+      "tag": "0000_platform_owner_dashboard",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795575485897,
+      "tag": "0001_install_auth_lifecycle_triggers",
+      "breakpoints": true
+    }
+  ]
 }
