@@ -73,7 +73,8 @@ export const saveSubscriptionPlan = createServerFn({ method: "POST" })
     const { supabase, userId } = context;
     await requirePlatformOwner(supabase, userId);
     const { data: planId, error } = await supabase.rpc("save_subscription_plan", {
-      _plan_id: data.planId,
+      // The database RPC accepts NULL to create a new plan; generated types omit that nullability.
+      _plan_id: data.planId as string,
       _name_en: data.nameEn,
       _name_ar: data.nameAr,
       _description_en: data.descriptionEn,
@@ -81,7 +82,8 @@ export const saveSubscriptionPlan = createServerFn({ method: "POST" })
       _price: data.price,
       _currency: data.currency,
       _duration_days: data.durationDays,
-      _max_employees: data.maxEmployees,
+      // NULL means there is no employee cap; generated RPC types omit that nullability.
+      _max_employees: data.maxEmployees as number,
       _is_active: data.isActive,
       _sort_order: data.sortOrder,
     });
