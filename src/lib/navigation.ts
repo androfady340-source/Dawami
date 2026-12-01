@@ -7,6 +7,7 @@ import {
   UserRound,
   Users,
   Umbrella,
+  CreditCard,
   type LucideIcon,
 } from "lucide-react";
 
@@ -19,7 +20,7 @@ import { hasAnyPermission, hasAnyRole, type CompanyRole, type Permission } from 
  * or permissions see it. Pages re-check access, and the database enforces it.
  */
 export interface NavItem {
-  to: "/dashboard" | "/attendance" | "/shifts" | "/leave" | "/employees" | "/job-titles" | "/company" | "/profile";
+  to: "/dashboard" | "/attendance" | "/shifts" | "/leave" | "/employees" | "/job-titles" | "/company" | "/profile" | "/billing";
   label: keyof Messages["nav"];
   icon: LucideIcon;
   roles?: readonly CompanyRole[];
@@ -79,6 +80,7 @@ export const NAV_GROUPS: NavGroup[] = [
     label: "groupSettings",
     items: [
       { to: "/company", label: "company", icon: Building2 },
+      { to: "/billing", label: "billing", icon: CreditCard, roles: ["owner"] },
       { to: "/profile", label: "profile", icon: UserRound },
     ],
   },

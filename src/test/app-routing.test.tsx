@@ -22,4 +22,20 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).toContain("leave");
   });
+
+  it("matches the company subscription page", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/billing");
+
+    expect(matches.at(-1)?.routeId).toContain("billing");
+  });
+
+  it("matches the platform owner dashboard", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/platform-owner");
+
+    expect(matches.at(-1)?.routeId).toContain("platform-owner");
+  });
 });

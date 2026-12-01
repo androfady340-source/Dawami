@@ -27,13 +27,14 @@
 ## Phase 6 — Subscriptions & platform owner
 - [ ] Plans, company subscriptions (trial on creation), payment instructions
 - [ ] Manual payment submission + verification, expiry handling, employee limits
-- [ ] Platform owner panel (companies, subscriptions, payments, plans, instructions)
+- [x] Platform owner panel (companies, subscriptions, payments, plans, instructions)
 - [ ] Tables exist (plans, subscriptions, payments, platform settings); no screen yet
-- [ ] Owner dashboard: let the owner add and manage subscription packages and prices manually
-- [ ] Owner dashboard: save and display the public InstaPay transfer address (initial value: 01208744830)
+- [x] Owner dashboard: let the owner add and manage subscription packages and prices manually
+- [x] Owner dashboard: save and display the public InstaPay transfer address (initial value: 01208744830)
+- [x] Company billing: display plans and payment instructions, submit transfer details for review
 - [x] Remove company and user data before setting up the owner: no auth accounts existed; deleted both remaining test companies and their linked records
 - [ ] Register and grant platform-owner access to androfady340@gmail.com after that account signs up
-- [ ] Pages + tests + live checks
+- [ ] Owner account registration and live payment flow — waiting for androfady340@gmail.com to register and confirm the account
 
 ## Live checks
 - [x] Test company "QA Test" was created and live-checked, then removed during the requested full reset

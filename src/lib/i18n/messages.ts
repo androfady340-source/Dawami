@@ -127,6 +127,7 @@ const en = {
     leave: "Leave",
     jobTitles: "Job titles",
     join: "Join a company",
+    billing: "Subscription",
   },
   join: {
     title: "Join another company",
@@ -569,6 +570,7 @@ const ar: Messages = {
     leave: "الإجازات",
     jobTitles: "المسميات الوظيفية",
     join: "الانضمام إلى شركة",
+    billing: "الاشتراك",
   },
   join: {
     title: "الانضمام إلى شركة أخرى",

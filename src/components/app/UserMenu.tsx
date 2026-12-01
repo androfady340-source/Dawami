@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { LogOut, ShieldCheck, UserPlus, UserRound } from "lucide-react";
+import { CreditCard, LogOut, ShieldCheck, UserPlus, UserRound } from "lucide-react";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useSignOut } from "@/hooks/use-sign-out";
 import { usePreferences } from "@/lib/preferences";
+import { subscriptionText } from "@/lib/i18n/subscriptions";
 import type { CompanyRole } from "@/lib/permissions";
 
 export function initialsFor(name: string | null, email: string | null): string {
@@ -39,7 +40,7 @@ export function UserMenu({
   role: CompanyRole | null;
   isPlatformOwner: boolean;
 }) {
-  const { t } = usePreferences();
+  const { t, lang } = usePreferences();
   const signOut = useSignOut();
 
   return (
@@ -92,6 +93,14 @@ export function UserMenu({
             {t.nav.join}
           </Link>
         </DropdownMenuItem>
+        {isPlatformOwner && (
+          <DropdownMenuItem asChild>
+            <Link to="/platform-owner" className="gap-2">
+              <CreditCard className="size-4" />
+              {subscriptionText(lang).owner.title}
+            </Link>
+          </DropdownMenuItem>
+        )}
         <DropdownMenuSeparator />
         <DropdownMenuItem
           onSelect={() => void signOut()}

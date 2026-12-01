@@ -94,6 +94,15 @@ describe("navigation", () => {
     if (!item) return;
     expect(isNavItemVisible(item, { role: "employee", permissions: [] })).toBe(true);
   });
+
+  it("shows Subscription only to company owners", () => {
+    const item = NAV_GROUPS.flatMap((g) => g.items).find((i) => i.to === "/billing");
+    expect(item?.to).toBe("/billing");
+    if (!item) return;
+    expect(isNavItemVisible(item, { role: "owner", permissions: [] })).toBe(true);
+    expect(isNavItemVisible(item, { role: "manager", permissions: [] })).toBe(false);
+    expect(isNavItemVisible(item, { role: "employee", permissions: [] })).toBe(false);
+  });
 });
 
 describe("daily attendance labels and clock", () => {

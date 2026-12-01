@@ -16,7 +16,9 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedAppRouteRouteImport } from './routes/_authenticated/_app/route'
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
 import { Route as AuthenticatedPendingRouteImport } from './routes/_authenticated/pending'
+import { Route as AuthenticatedPlatformOwnerRouteImport } from './routes/_authenticated/platform-owner'
 import { Route as AuthenticatedAppAttendanceRouteImport } from './routes/_authenticated/_app/attendance'
+import { Route as AuthenticatedAppBillingRouteImport } from './routes/_authenticated/_app/billing'
 import { Route as AuthenticatedAppCompanyRouteImport } from './routes/_authenticated/_app/company'
 import { Route as AuthenticatedAppDashboardRouteImport } from './routes/_authenticated/_app/dashboard'
 import { Route as AuthenticatedAppEmployeesRouteImport } from './routes/_authenticated/_app/employees'
@@ -60,12 +62,23 @@ const AuthenticatedPendingRoute = AuthenticatedPendingRouteImport.update({
   path: '/pending',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedPlatformOwnerRoute =
+  AuthenticatedPlatformOwnerRouteImport.update({
+    id: '/platform-owner',
+    path: '/platform-owner',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAppAttendanceRoute =
   AuthenticatedAppAttendanceRouteImport.update({
     id: '/attendance',
     path: '/attendance',
     getParentRoute: () => AuthenticatedAppRouteRoute,
   } as any)
+const AuthenticatedAppBillingRoute = AuthenticatedAppBillingRouteImport.update({
+  id: '/billing',
+  path: '/billing',
+  getParentRoute: () => AuthenticatedAppRouteRoute,
+} as any)
 const AuthenticatedAppCompanyRoute = AuthenticatedAppCompanyRouteImport.update({
   id: '/company',
   path: '/company',
@@ -122,7 +135,9 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/pending': typeof AuthenticatedPendingRoute
+  '/platform-owner': typeof AuthenticatedPlatformOwnerRoute
   '/attendance': typeof AuthenticatedAppAttendanceRoute
+  '/billing': typeof AuthenticatedAppBillingRoute
   '/company': typeof AuthenticatedAppCompanyRoute
   '/dashboard': typeof AuthenticatedAppDashboardRoute
   '/employees': typeof AuthenticatedAppEmployeesRoute
@@ -139,7 +154,9 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/pending': typeof AuthenticatedPendingRoute
+  '/platform-owner': typeof AuthenticatedPlatformOwnerRoute
   '/attendance': typeof AuthenticatedAppAttendanceRoute
+  '/billing': typeof AuthenticatedAppBillingRoute
   '/company': typeof AuthenticatedAppCompanyRoute
   '/dashboard': typeof AuthenticatedAppDashboardRoute
   '/employees': typeof AuthenticatedAppEmployeesRoute
@@ -159,7 +176,9 @@ export interface FileRoutesById {
   '/_authenticated/_app': typeof AuthenticatedAppRouteRouteWithChildren
   '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
   '/_authenticated/pending': typeof AuthenticatedPendingRoute
+  '/_authenticated/platform-owner': typeof AuthenticatedPlatformOwnerRoute
   '/_authenticated/_app/attendance': typeof AuthenticatedAppAttendanceRoute
+  '/_authenticated/_app/billing': typeof AuthenticatedAppBillingRoute
   '/_authenticated/_app/company': typeof AuthenticatedAppCompanyRoute
   '/_authenticated/_app/dashboard': typeof AuthenticatedAppDashboardRoute
   '/_authenticated/_app/employees': typeof AuthenticatedAppEmployeesRoute
@@ -178,7 +197,9 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/onboarding'
     | '/pending'
+    | '/platform-owner'
     | '/attendance'
+    | '/billing'
     | '/company'
     | '/dashboard'
     | '/employees'
@@ -195,7 +216,9 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/onboarding'
     | '/pending'
+    | '/platform-owner'
     | '/attendance'
+    | '/billing'
     | '/company'
     | '/dashboard'
     | '/employees'
@@ -214,7 +237,9 @@ export interface FileRouteTypes {
     | '/_authenticated/_app'
     | '/_authenticated/onboarding'
     | '/_authenticated/pending'
+    | '/_authenticated/platform-owner'
     | '/_authenticated/_app/attendance'
+    | '/_authenticated/_app/billing'
     | '/_authenticated/_app/company'
     | '/_authenticated/_app/dashboard'
     | '/_authenticated/_app/employees'
@@ -284,11 +309,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPendingRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/platform-owner': {
+      id: '/_authenticated/platform-owner'
+      path: '/platform-owner'
+      fullPath: '/platform-owner'
+      preLoaderRoute: typeof AuthenticatedPlatformOwnerRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/_app/attendance': {
       id: '/_authenticated/_app/attendance'
       path: '/attendance'
       fullPath: '/attendance'
       preLoaderRoute: typeof AuthenticatedAppAttendanceRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/_app/billing': {
+      id: '/_authenticated/_app/billing'
+      path: '/billing'
+      fullPath: '/billing'
+      preLoaderRoute: typeof AuthenticatedAppBillingRouteImport
       parentRoute: typeof AuthenticatedAppRouteRoute
     }
     '/_authenticated/_app/company': {
@@ -359,6 +398,7 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedAppRouteRouteChildren {
   AuthenticatedAppAttendanceRoute: typeof AuthenticatedAppAttendanceRoute
+  AuthenticatedAppBillingRoute: typeof AuthenticatedAppBillingRoute
   AuthenticatedAppCompanyRoute: typeof AuthenticatedAppCompanyRoute
   AuthenticatedAppDashboardRoute: typeof AuthenticatedAppDashboardRoute
   AuthenticatedAppEmployeesRoute: typeof AuthenticatedAppEmployeesRoute
@@ -372,6 +412,7 @@ interface AuthenticatedAppRouteRouteChildren {
 
 const AuthenticatedAppRouteRouteChildren: AuthenticatedAppRouteRouteChildren = {
   AuthenticatedAppAttendanceRoute: AuthenticatedAppAttendanceRoute,
+  AuthenticatedAppBillingRoute: AuthenticatedAppBillingRoute,
   AuthenticatedAppCompanyRoute: AuthenticatedAppCompanyRoute,
   AuthenticatedAppDashboardRoute: AuthenticatedAppDashboardRoute,
   AuthenticatedAppEmployeesRoute: AuthenticatedAppEmployeesRoute,
@@ -393,12 +434,14 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAppRouteRoute: typeof AuthenticatedAppRouteRouteWithChildren
   AuthenticatedOnboardingRoute: typeof AuthenticatedOnboardingRoute
   AuthenticatedPendingRoute: typeof AuthenticatedPendingRoute
+  AuthenticatedPlatformOwnerRoute: typeof AuthenticatedPlatformOwnerRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAppRouteRoute: AuthenticatedAppRouteRouteWithChildren,
   AuthenticatedOnboardingRoute: AuthenticatedOnboardingRoute,
   AuthenticatedPendingRoute: AuthenticatedPendingRoute,
+  AuthenticatedPlatformOwnerRoute: AuthenticatedPlatformOwnerRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
