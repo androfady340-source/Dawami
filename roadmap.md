@@ -28,7 +28,7 @@
 - [ ] Plans, company subscriptions (trial on creation), payment instructions
 - [ ] Manual payment submission + verification, expiry handling, employee limits
 - [x] Platform owner panel (companies, subscriptions, payments, plans, instructions)
-- [ ] Tables exist (plans, subscriptions, payments, platform settings); no screen yet
+- [x] Platform owner and company billing screens connected to plans, payments and platform settings
 - [x] Owner dashboard: let the owner add and manage subscription packages and prices manually
 - [x] Owner dashboard: save and display the public InstaPay transfer address (initial value: 01208744830)
 - [x] Company billing: display plans and payment instructions, submit transfer details for review

@@ -3,6 +3,7 @@ import { createRouter, rootRouteId } from "@tanstack/react-router";
 import { describe, expect, it } from "vitest";
 
 import { routeTree } from "@/routeTree.gen";
+import { authenticatedDestination } from "@/lib/access";
 
 // Match routes without running loaders or rendering: loaders may need a server or
 // network the test run lacks, and jsdom never loads the stylesheets React waits on.
@@ -37,5 +38,10 @@ describe("App routing", () => {
     const matches = router.matchRoutes("/platform-owner");
 
     expect(matches.at(-1)?.routeId).toContain("platform-owner");
+  });
+
+  it("routes platform owners without an active company to the owner dashboard", () => {
+    expect(authenticatedDestination([], true)).toBe("platform-owner");
+    expect(authenticatedDestination([{ status: "active" }], true)).toBe("app");
   });
 });
