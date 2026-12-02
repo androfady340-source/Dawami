@@ -15,6 +15,13 @@
       "when": 1795575485897,
       "tag": "0001_install_auth_lifecycle_triggers",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796221517707,
+      "tag": "0002_restrict_platform_settings_reads",
+      "breakpoints": true
     }
   ]
 }

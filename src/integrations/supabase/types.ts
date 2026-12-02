@@ -38,6 +38,7 @@ export type Database = {
           user_id: string
           work_date: string
         }
+        ComputedFields: never
         Insert: {
           check_in_accuracy_m?: number | null
           check_in_at?: string
@@ -123,6 +124,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by: string
@@ -148,6 +150,7 @@ export type Database = {
           is_active: boolean
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           company_id: string
@@ -179,16 +182,17 @@ export type Database = {
           actor_id: string | null
           company_id: string
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           event: Database["public"]["Enums"]["member_event"]
           id: string
           member_id: string
         }
+        ComputedFields: never
         Insert: {
           actor_id?: string | null
           company_id: string
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           event: Database["public"]["Enums"]["member_event"]
           id?: string
           member_id: string
@@ -197,7 +201,7 @@ export type Database = {
           actor_id?: string | null
           company_id?: string
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           event?: Database["public"]["Enums"]["member_event"]
           id?: string
           member_id?: string
@@ -237,6 +241,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           company_id: string
           created_at?: string
@@ -304,6 +309,7 @@ export type Database = {
           updated_at: string
           week_start_day: number
         }
+        ComputedFields: never
         Insert: {
           company_id: string
           created_at?: string
@@ -344,6 +350,7 @@ export type Database = {
           updated_at: string
           work_days: number[]
         }
+        ComputedFields: never
         Insert: {
           company_id: string
           created_at?: string
@@ -391,6 +398,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           company_id: string
           created_at?: string
@@ -441,6 +449,7 @@ export type Database = {
           radius_m: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           company_id: string
           created_at?: string
@@ -482,6 +491,7 @@ export type Database = {
           job_title_id: string
           permission: Database["public"]["Enums"]["company_permission"]
         }
+        ComputedFields: never
         Insert: {
           company_id: string
           created_at?: string
@@ -514,6 +524,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           company_id: string
           created_at?: string
@@ -553,6 +564,7 @@ export type Database = {
           user_id: string
           year: number
         }
+        ComputedFields: never
         Insert: {
           allowance_days: number
           company_id: string
@@ -615,6 +627,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           company_id: string
           created_at?: string
@@ -684,6 +697,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           annual_days?: number | null
           company_id: string
@@ -723,6 +737,7 @@ export type Database = {
           shift_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           assigned_at?: string
           assigned_by?: string | null
@@ -770,17 +785,18 @@ export type Database = {
           id: string
           kind: string
           link: string | null
-          params: Json
+          params: NonNullable<Json>
           read_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           company_id?: string | null
           created_at?: string
           id?: string
           kind: string
           link?: string | null
-          params?: Json
+          params?: NonNullable<Json>
           read_at?: string | null
           user_id: string
         }
@@ -790,7 +806,7 @@ export type Database = {
           id?: string
           kind?: string
           link?: string | null
-          params?: Json
+          params?: NonNullable<Json>
           read_at?: string | null
           user_id?: string
         }
@@ -815,6 +831,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           id?: number
           instapay_address?: string
@@ -847,6 +864,7 @@ export type Database = {
           preferred_theme: Database["public"]["Enums"]["app_theme"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -889,6 +907,7 @@ export type Database = {
           submitted_by: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           company_id: string
@@ -964,6 +983,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           currency?: string
@@ -1003,6 +1023,7 @@ export type Database = {
           role: Database["public"]["Enums"]["platform_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1132,7 +1153,18 @@ export type Database = {
         Args: { _lat1: number; _lat2: number; _lng1: number; _lng2: number }
         Returns: number
       }
-      generate_invite_code: { Args: never; Returns: string }
+      generate_invite_code: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
+      get_payment_settings: {
+        Args: { _company_id: string }
+        Returns: {
+          instapay_address: string
+          payment_instructions_ar: string
+          payment_instructions_en: string
+        }[]
+      }
       has_company_permission: {
         Args: {
           _company_id: string
@@ -1277,7 +1309,7 @@ export type Database = {
         Returns: number
       }
       my_memberships: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           company_id: string
           company_name: string
@@ -1321,7 +1353,7 @@ export type Database = {
         Returns: undefined
       }
       platform_list_companies: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           active_members: number
           company_id: string
@@ -1340,7 +1372,7 @@ export type Database = {
         }[]
       }
       platform_list_payments: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           amount: number
           company_id: string

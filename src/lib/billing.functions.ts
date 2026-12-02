@@ -36,11 +36,7 @@ export const getCompanyBilling = createServerFn({ method: "GET" })
         .select("id, name_ar, name_en, description_ar, description_en, price, currency, duration_days, max_employees")
         .eq("is_active", true)
         .order("sort_order"),
-      supabase
-        .from("platform_settings")
-        .select("instapay_address, payment_instructions_ar, payment_instructions_en")
-        .eq("id", 1)
-        .maybeSingle(),
+      supabase.rpc("get_payment_settings", { _company_id: data.companyId }).maybeSingle(),
       supabase
         .from("company_subscriptions")
         .select("plan_id, status, current_period_start, current_period_end")
