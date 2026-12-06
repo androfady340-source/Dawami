@@ -72,6 +72,8 @@ export const getWorkspace = createServerFn({ method: "GET" })
       status: row.status,
       jobTitleName: row.job_title_name ?? null,
       permissions: row.permissions ?? [],
+      subscriptionStatus: "expired",
+      subscriptionEndsAt: null,
     }));
 
     const companyIds = [...new Set(memberships.map((membership) => membership.companyId))];
