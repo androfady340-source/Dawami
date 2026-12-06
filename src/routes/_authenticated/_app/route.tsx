@@ -1,7 +1,7 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, Outlet, redirect, useNavigate, useRouterState } from "@tanstack/react-router";
 import { AlertTriangle, CreditCard, Loader2, LockKeyhole } from "lucide-react";
-import { Suspense, useEffect, useMemo } from "react";
+import { Suspense, useEffect, useMemo, type ReactNode } from "react";
 
 import { AppHeader } from "@/components/app/AppHeader";
 import { AppSidebar } from "@/components/app/AppSidebar";
@@ -47,7 +47,7 @@ function AppLayout() {
 
   return (
     <ActiveCompanyProvider memberships={memberships}>
-      <SubscriptionGate>
+      <SubscriptionGate isPlatformOwner={workspace.isPlatformOwner}>
       <SidebarProvider>
         <div className="flex min-h-screen w-full">
           <AppSidebar />
@@ -73,12 +73,12 @@ function AppLayout() {
 }
 
 
-function SubscriptionGate({ children }: { children: React.ReactNode }) {
+function SubscriptionGate({ children, isPlatformOwner }: { children: ReactNode; isPlatformOwner: boolean }) {
   const { active } = useActiveCompany();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const navigate = useNavigate();
-  const expired = active.subscriptionStatus === "expired" ||
-    active.subscriptionStatus === "suspended";
+  const expired = !isPlatformOwner && (active.subscriptionStatus === "expired" ||
+    active.subscriptionStatus === "suspended");
   const isBilling = pathname === "/billing" || pathname.startsWith("/billing/");
   const daysRemaining = active.subscriptionEndsAt
     ? Math.ceil((new Date(active.subscriptionEndsAt).getTime() - Date.now()) / 86_400_000)
