@@ -22,6 +22,8 @@ export interface WorkspaceMembership {
   jobTitleName: string | null;
   /** Effective permissions in this company (empty unless the membership is active). */
   permissions: string[];
+  subscriptionStatus: "trial" | "active" | "expired" | "suspended" | "pending";
+  subscriptionEndsAt: string | null;
 }
 
 export interface Workspace {
@@ -71,6 +73,31 @@ export const getWorkspace = createServerFn({ method: "GET" })
       jobTitleName: row.job_title_name ?? null,
       permissions: row.permissions ?? [],
     }));
+
+    const companyIds = [...new Set(memberships.map((membership) => membership.companyId))];
+    const subscriptionsRes = companyIds.length
+      ? await supabase
+          .from("company_subscriptions")
+          .select("company_id, status, current_period_end")
+          .in("company_id", companyIds)
+      : { data: [], error: null };
+    if (subscriptionsRes.error) {
+      console.error("getWorkspace subscriptions failed", subscriptionsRes.error);
+      throw new Error("WORKSPACE_LOAD_FAILED");
+    }
+    const subscriptions = new Map(
+      (subscriptionsRes.data ?? []).map((subscription) => [subscription.company_id, subscription]),
+    );
+    for (const membership of memberships) {
+      const subscription = subscriptions.get(membership.companyId);
+      const isPastEnd = !!subscription?.current_period_end &&
+        new Date(subscription.current_period_end).getTime() <= Date.now();
+      membership.subscriptionStatus = isPastEnd &&
+        (subscription?.status === "active" || subscription?.status === "trial")
+        ? "expired"
+        : (subscription?.status ?? "expired");
+      membership.subscriptionEndsAt = subscription?.current_period_end ?? null;
+    }
 
     const email = typeof claims.email === "string" ? claims.email : null;
 
