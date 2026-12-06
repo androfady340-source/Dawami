@@ -43,8 +43,10 @@ export function ActiveCompanyProvider({
 
   const value = useMemo<ActiveCompanyValue>(() => {
     // The app layout only renders when there is at least one membership.
-    const active = (memberships.find((m) => m.companyId === selectedId) ??
-      memberships[0]) as WorkspaceMembership;
+    const selected = memberships.find((m) => m.companyId === selectedId);
+    const active = (selected ?? memberships.find((m) =>
+      m.status === "active" && (m.subscriptionStatus === "active" || m.subscriptionStatus === "trial"),
+    ) ?? memberships[0]) as WorkspaceMembership;
     return { active, memberships, setActiveCompany };
   }, [memberships, selectedId, setActiveCompany]);
 
