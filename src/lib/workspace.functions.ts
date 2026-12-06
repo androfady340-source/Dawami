@@ -90,14 +90,24 @@ export const getWorkspace = createServerFn({ method: "GET" })
     const subscriptions = new Map(
       (subscriptionsRes.data ?? []).map((subscription) => [subscription.company_id, subscription]),
     );
+    const states = await Promise.all(
+      companyIds.map(async (companyId) => {
+        const { data, error } = await supabase.rpc("company_subscription_state", {
+          _company_id: companyId,
+        });
+        if (error) {
+          console.error("getWorkspace subscription state failed", companyId, error);
+          throw new Error("WORKSPACE_LOAD_FAILED");
+        }
+        return [companyId, data] as const;
+      }),
+    );
+    const subscriptionStates = new Map(states);
     for (const membership of memberships) {
       const subscription = subscriptions.get(membership.companyId);
-      const isPastEnd = !!subscription?.current_period_end &&
-        new Date(subscription.current_period_end).getTime() <= Date.now();
-      membership.subscriptionStatus = isPastEnd &&
-        (subscription?.status === "active" || subscription?.status === "trial")
-        ? "expired"
-        : (subscription?.status ?? "expired");
+      membership.subscriptionStatus = (
+        subscriptionStates.get(membership.companyId) ?? "expired"
+      ) as WorkspaceMembership["subscriptionStatus"];
       membership.subscriptionEndsAt = subscription?.current_period_end ?? null;
     }
 
